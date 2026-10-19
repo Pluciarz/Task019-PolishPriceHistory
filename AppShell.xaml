@@ -1,23 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <Shell
     x:Class="PolishPriceHistory.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:PolishPriceHistory"
     xmlns:views="clr-namespace:PolishPriceHistory.Views"
-    Title="PolishPriceHistory">
-
-    <ShellContent
-        ContentTemplate="{DataTemplate views:MainPage}"
-        Route="MainPage" />
+    Title="PolishPriceHistory"
+    Shell.TabBarTitleColor="{StaticResource Magenta}"
+    Shell.TabBarForegroundColor="{StaticResource Magenta}">
 
     <TabBar>
-        <ShellContent Title="Produkty"
-                      Icon="list_solid_full.svg"
-                      ContentTemplate="{DataTemplate views:MainPage}" />
-        <ShellContent Title="Statystyki"
-                      Icon="arrow_trend_up_solid_full.svg"
-                      ContentTemplate="{DataTemplate views:StatisticsPage}"/>
+        <Tab Title="Produkty" Icon="list_solid_full.svg">
+            <ShellContent ContentTemplate="{DataTemplate views:MainPage}"/>
+        </Tab>
+        <Tab Title="Statystyki" Icon="arrow_trend_up_solid_full.svg">
+            <ShellContent ContentTemplate="{DataTemplate views:StatisticsPage}"/>
+        </Tab>
     </TabBar>
 
 </Shell>

@@ -3,6 +3,54 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="PolishPriceHistory.Views.ProductDetailsPage"
              xmlns:vm="clr-namespace:PolishPriceHistory.ViewModels"
-             x:DataType="vm:ProductDetailsViewModel">
-    
+             x:DataType="vm:ProductDetailsViewModel"
+             Title="Szczegóły produktu">
+
+    <Grid RowDefinitions="Auto, *" Padding="0">
+        <Label Text="{Binding SelectedProduct.Name}" 
+               Grid.Row="0"
+               Padding="10"
+               FontSize="Large"
+               HorizontalTextAlignment="Center"
+               TextColor="{StaticResource Primary}" />
+
+        <CollectionView ItemsSource="{Binding GroupedPrices}" 
+                        Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:PriceGroup">
+                    <VerticalStackLayout Margin="0,0,0,0">
+                        <Border StrokeShape="RoundRectangle 20" 
+                               Padding="20,10" 
+                               Margin="10"
+                               BackgroundColor="{StaticResource Tertiary}"
+                               Stroke="Transparent">
+                            <Label Text="{Binding Year, StringFormat='Rok: {0}'}" 
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center"
+                                   TextColor="White" />
+                        </Border>
+
+                        <CollectionView ItemsSource="{Binding .}" SelectionMode="None">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PriceItem">
+                                    <Grid ColumnDefinitions="*, Auto" 
+                                          Padding="10,5"
+                                          Margin="0">
+                                        <Label Text="{Binding Price, StringFormat='{0:F2} zł'}" 
+                                               Grid.Column="0"
+                                               FontSize="16" />
+                                        <Label Text="{Binding Date, StringFormat='{0:MM.yyyy}'}" 
+                                               Grid.Column="1"
+                                               FontSize="12" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
 </ContentPage>

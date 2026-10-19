@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Logging;
 using PolishPriceHistory.Services;
 using PolishPriceHistory.ViewModels;
+using PolishPriceHistory.Views;
 
 namespace PolishPriceHistory
 {
@@ -18,12 +19,11 @@ namespace PolishPriceHistory
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
-        
+
+            builder.Services.AddSingleton<PricesProvider>();
             builder.Services.AddSingleton<MainViewModel>();
             builder.Services.AddTransient<ProductDetailsViewModel>();
             builder.Services.AddSingleton<StatisticsViewModel>();
-            builder.Services.AddSingleton<PricesProvider>();
-            
 
 #if DEBUG
             builder.Logging.AddDebug();

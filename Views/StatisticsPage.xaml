@@ -1,8 +1,148 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="PolishPriceHistory.Views.StatisticsPage"
              xmlns:vm="clr-namespace:PolishPriceHistory.ViewModels"
-             x:DataType="vm:StatisticsViewModel">
-    
+             x:DataType="vm:StatisticsViewModel"
+             Title="Statystyki">
+
+    <Grid Padding="10" RowDefinitions="*, *, *, *" RowSpacing="20">
+        <Border Grid.Row="0"
+                StrokeShape="RoundRectangle 20" 
+                Padding="15"
+                BackgroundColor="#AD1457"
+                Stroke="Transparent">
+            <Grid RowDefinitions="*, *, Auto" ColumnDefinitions="Auto, *, Auto">
+                <Image Source="sack_dollar_solid_full.svg" 
+                           Grid.Column="0" 
+                           Grid.RowSpan="3" >
+                    <Image.Behaviors>
+                        <toolkit:IconTintColorBehavior TintColor="White" />
+                    </Image.Behaviors>
+                </Image>
+                <Label Grid.Row="0"
+                       Grid.Column="1"
+                       Text="Najdroższy produkt" 
+                       FontSize="12"
+                       TextColor="White"
+                       FontAttributes="Bold" />
+                <Label Grid.Row="1"
+                       Grid.Column="1"
+                       Text="{Binding MostExpensiveProduct.Title}" 
+                       FontSize="14"
+                       TextColor="White"
+                       FontAttributes="Italic" />
+                <Label Grid.Row="2"
+                       Grid.Column="2"
+                       Text="{Binding MostExpensiveProduct.Value}" 
+                       FontSize="18"
+                       TextColor="White"
+                       HorizontalTextAlignment="End" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1"
+                StrokeShape="RoundRectangle 20" 
+                Padding="15"
+                BackgroundColor="#00897B"
+                Stroke="Transparent">
+            <Grid RowDefinitions="*, *, Auto" ColumnDefinitions="Auto, *, Auto">
+                <Image Source="coins_solid_full.svg" 
+                           Grid.Column="0" 
+                           Grid.RowSpan="3" >
+                    <Image.Behaviors>
+                        <toolkit:IconTintColorBehavior TintColor="White" />
+                    </Image.Behaviors>
+                </Image>
+                <Label Grid.Row="0"
+                       Grid.Column="1"
+                       Text="Najtańszy produkt" 
+                       FontSize="12"
+                       TextColor="White"
+                       FontAttributes="Bold" />
+                <Label Grid.Row="1"
+                       Grid.Column="1"
+                       Text="{Binding CheapestProduct.Title}" 
+                       FontSize="14"
+                       TextColor="White"
+                       FontAttributes="Italic" />
+                <Label Grid.Row="2"
+                       Grid.Column="2"
+                       Text="{Binding CheapestProduct.Value}" 
+                       FontSize="18"
+                       TextColor="White"
+                       HorizontalTextAlignment="End" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2"
+                StrokeShape="RoundRectangle 20" 
+                Padding="15"
+                BackgroundColor="#4A148C"
+                Stroke="Transparent">
+            <Grid RowDefinitions="*, *, Auto" ColumnDefinitions="Auto, *, Auto">
+                <Image Source="arrow_trend_up_solid_full.svg" 
+                       Grid.Column="0" 
+                       Grid.RowSpan="3" >
+                    <Image.Behaviors>
+                        <toolkit:IconTintColorBehavior TintColor="White" />
+                    </Image.Behaviors>
+                </Image>
+                <Label Grid.Row="0"
+                       Grid.Column="1"
+                       Text="Największy wzrost ceny" 
+                       FontSize="12"
+                       TextColor="White"
+                       FontAttributes="Bold" />
+                <Label Grid.Row="1"
+                       Grid.Column="1"
+                       Text="{Binding LargestPriceIncrease.Title}" 
+                       FontSize="14"
+                       TextColor="White"
+                       FontAttributes="Italic" />
+                <Label Grid.Row="2"
+                       Grid.Column="2"
+                       Text="{Binding LargestPriceIncrease.Value}" 
+                       FontSize="18"
+                       TextColor="White"
+                       HorizontalTextAlignment="End" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="3"
+                StrokeShape="RoundRectangle 20" 
+                Padding="15"
+                BackgroundColor="#546E7A"
+                Stroke="Transparent">
+            <Grid RowDefinitions="*, *, Auto" ColumnDefinitions="Auto, *, Auto">
+                <Image Source="arrow_trend_down_solid_full.svg" 
+                       Grid.Column="0" 
+                       Grid.RowSpan="3" >
+                    <Image.Behaviors>
+                        <toolkit:IconTintColorBehavior TintColor="White" />
+                    </Image.Behaviors>
+                </Image>
+                <Label Grid.Row="0"
+                       Grid.Column="1"
+                       Text="Największy spadek ceny" 
+                       FontSize="12"
+                       TextColor="White"
+                       FontAttributes="Bold" />
+                <Label Grid.Row="1"
+                       Grid.Column="1"
+                       Text="{Binding LargestPriceDecrease.Title}" 
+                       FontSize="14"
+                       TextColor="White"
+                       FontAttributes="Italic" />
+                <Label Grid.Row="2"
+                       Grid.Column="2"
+                       Text="{Binding LargestPriceDecrease.Value}" 
+                       FontSize="18"
+                       TextColor="White"
+                       HorizontalTextAlignment="End" />
+            </Grid>
+        </Border>
+    </Grid>
+
 </ContentPage>

@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Linq;
 
 namespace PolishPriceHistory.Services
 {
@@ -11,7 +12,7 @@ namespace PolishPriceHistory.Services
 
         public PricesProvider()
         {
-           
+            InitializeAsync().GetAwaiter().GetResult();
         }
 
         public async Task InitializeAsync()
@@ -23,14 +24,34 @@ namespace PolishPriceHistory.Services
             {
                 foreach (var line in e.Skip(1))
                 {
+                    if (string.IsNullOrWhiteSpace(line))
+                        continue;
+
                     // Tutaj elegancko przetwarzamy sobie linię po linii pliku CSV
-                    string[] csvline = line.Split(';');
-                    productsDict.Add(csvline[4], new Product(csvline));
+                    string[] csvline = line.Split(';').Select(s => s.Trim('"')).ToArray();
+
+                    // Dodajemy walidację - sprawdzamy czy linia ma wystarczającą ilość elementów
+                    if (csvline.Length < 7)
+                        continue;
+
+                    string productName = csvline[3].Trim();
+
+                    if (string.IsNullOrWhiteSpace(productName))
+                        continue;
+
+                    if (!productsDict.ContainsKey(productName))
+                    {
+                        productsDict[productName] = new Product(csvline);
+                    }
+                    else if (ProductPrice.GetProductPriceFromCsvLine(csvline) != 0.0)
+                    {
+                        productsDict[productName].Prices.Add(new ProductPrice(csvline));
+                    }
                 }
             }
 
             Products = productsDict.Values.OrderBy(p => p.Name).ToList(); // Do listy dodajemy wszystkie zebrane towary i usługi. Warto je od razu posortować.
-   }
+        }
 
         private async Task<List<string[]>> LoadFilesAsync(int startYear, int endYear)
         {
@@ -47,15 +68,12 @@ namespace PolishPriceHistory.Services
 
         private async Task<string[]> LoadFileAsync(int year)
         {
-            using var stream = await FileSystem.OpenAppPackageFileAsync($"/csv/{year}.csv");
+            using var stream = await FileSystem.OpenAppPackageFileAsync($"csv/{year}.csv");
             using var reader = new StreamReader(stream);
 
             var contents = reader.ReadToEnd();
 
             return contents.Split("\n"); // Zwracanie wyniku jako tablica z wierszami, \n to znak nowej linii (Linux)
         }
-
-
-        // Jeżeli macie taką potrzebę, tutaj możecie dodać metody pomocnicze - na wzór Repository Pattern
     }
 }

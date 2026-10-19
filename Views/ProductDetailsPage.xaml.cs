@@ -1,9 +1,12 @@
+using PolishPriceHistory.ViewModels;
+
 namespace PolishPriceHistory.Views;
 
 public partial class ProductDetailsPage : ContentPage
 {
-	public ProductDetailsPage()
+	public ProductDetailsPage(ProductDetailsViewModel vm)
 	{
 		InitializeComponent();
+		BindingContext = vm;
 	}
 }

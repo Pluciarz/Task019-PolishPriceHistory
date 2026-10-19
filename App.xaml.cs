@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-
-namespace PolishPriceHistory
+﻿namespace PolishPriceHistory
 {
     public partial class App : Application
     {
